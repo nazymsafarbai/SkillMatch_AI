@@ -1,5 +1,12 @@
 
 <?php
+session_start();
+
+if (!isset($_SESSION["user_id"])) {
+    header("Location: login.php");
+    exit;
+}
+
 $careers = [
     "Web Developer",
     "Data Analyst",
@@ -34,8 +41,21 @@ foreach ($careers as $career) {
 
     <section class="dashboard-welcome">
         <span class="small-label">ЖЕКЕ КАБИНЕТ</span>
-        <h1>Қош келдің!</h1>
-        <p>Өзіңе сәйкес келетін мамандықтарды осы жерден іздей аласың.</p>
+
+        <h1>
+            Қош келдіңіз,
+            <?php echo htmlspecialchars($_SESSION["user_name"]); ?>!
+        </h1>
+
+        <p>
+            Өзіңе сәйкес келетін мамандықтарды осы жерден іздей аласың.
+        </p>
+
+        <p>
+            Email:
+            <?php echo htmlspecialchars($_SESSION["user_email"]); ?>
+        </p>
+
     </section>
 
     <section>
@@ -68,13 +88,19 @@ foreach ($careers as $career) {
         </form>
 
         <?php if (count($results) > 0): ?>
+
             <?php foreach ($results as $career): ?>
+
                 <div class="career-card">
                     <h3><?php echo htmlspecialchars($career); ?></h3>
                 </div>
+
             <?php endforeach; ?>
+
         <?php else: ?>
+
             <p>Мұндай мамандық табылмады.</p>
+
         <?php endif; ?>
 
     </section>
@@ -82,5 +108,6 @@ foreach ($careers as $career) {
 </main>
 
 <?php include 'includes/footer.php'; ?>
+
 </body>
 </html>

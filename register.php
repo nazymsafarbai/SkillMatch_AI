@@ -1,5 +1,7 @@
 
 <?php
+require_once 'database.php';
+
 $message = "";
 $messageType = "";
 
@@ -15,20 +17,56 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     if (empty($name) || empty($email) || empty($password) || empty($confirmPassword)) {
         $message = "Барлық өрістерді толтырыңыз!";
         $messageType = "error";
+
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $message = "Email мекенжайын дұрыс енгізіңіз!";
         $messageType = "error";
+
     } elseif (strlen($password) < 6) {
         $message = "Құпиясөз кемінде 6 таңбадан тұруы керек!";
         $messageType = "error";
+
     } elseif ($password !== $confirmPassword) {
         $message = "Құпиясөздер сәйкес келмейді!";
         $messageType = "error";
+
     } else {
-        $message = "Тіркелу формасы сәтті тексерілді!";
-        $messageType = "success";
-        $name = "";
-        $email = "";
+        try {
+            $checkEmail = $pdo->prepare(
+                "SELECT id FROM users WHERE email = ?"
+            );
+
+            $checkEmail->execute([$email]);
+
+            if ($checkEmail->rowCount() > 0) {
+                $message = "Бұл email бұрын тіркелген!";
+                $messageType = "error";
+
+            } else {
+                $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
+
+                $sql = "INSERT INTO users (name, email, password)
+                        VALUES (?, ?, ?)";
+
+                $stmt = $pdo->prepare($sql);
+
+                $stmt->execute([
+                    $name,
+                    $email,
+                    $hashedPassword
+                ]);
+
+                $message = "Тіркелу сәтті аяқталды! Енді жүйеге кіре аласыз.";
+                $messageType = "success";
+
+                $name = "";
+                $email = "";
+            }
+
+        } catch (PDOException $e) {
+            $message = "Тіркелу кезінде қате пайда болды!";
+            $messageType = "error";
+        }
     }
 }
 ?>
@@ -93,5 +131,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 </main>
 
 <?php include 'includes/footer.php'; ?>
+
 </body>
 </html>

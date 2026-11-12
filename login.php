@@ -1,5 +1,9 @@
 
 <?php
+session_start();
+
+require_once 'database.php';
+
 $message = "";
 $messageType = "";
 
@@ -12,12 +16,39 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     if (empty($email) || empty($password)) {
         $message = "Барлық өрістерді толтырыңыз!";
         $messageType = "error";
+
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $message = "Email мекенжайы дұрыс емес!";
         $messageType = "error";
+
     } else {
-        $message = "Мәліметтер қабылданды. Нақты аккаунтты тексеру 11-аптада қосылады.";
-        $messageType = "success";
+        try {
+            $sql = "SELECT * FROM users WHERE email = ?";
+            $stmt = $pdo->prepare($sql);
+            $stmt->execute([$email]);
+
+            $user = $stmt->fetch(PDO::FETCH_ASSOC);
+
+            if ($user && password_verify($password, $user["password"])) {
+
+                session_regenerate_id(true);
+
+                $_SESSION["user_id"] = $user["id"];
+                $_SESSION["user_name"] = $user["name"];
+                $_SESSION["user_email"] = $user["email"];
+
+                header("Location: dashboard.php");
+                exit;
+
+            } else {
+                $message = "Email немесе құпиясөз қате!";
+                $messageType = "error";
+            }
+
+        } catch (PDOException $e) {
+            $message = "Кіру кезінде қате пайда болды!";
+            $messageType = "error";
+        }
     }
 }
 ?>
@@ -73,5 +104,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 </main>
 
 <?php include 'includes/footer.php'; ?>
+
 </body>
 </html>
