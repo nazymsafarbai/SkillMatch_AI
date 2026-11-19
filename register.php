@@ -1,5 +1,7 @@
 
 <?php
+session_start();
+
 require_once 'database.php';
 
 $message = "";
@@ -38,7 +40,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
             $checkEmail->execute([$email]);
 
-            if ($checkEmail->rowCount() > 0) {
+            if ($checkEmail->fetch()) {
                 $message = "Бұл email бұрын тіркелген!";
                 $messageType = "error";
 
@@ -56,11 +58,16 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     $hashedPassword
                 ]);
 
-                $message = "Тіркелу сәтті аяқталды! Енді жүйеге кіре аласыз.";
-                $messageType = "success";
+                $userId = $pdo->lastInsertId();
 
-                $name = "";
-                $email = "";
+                session_regenerate_id(true);
+
+                $_SESSION["user_id"] = $userId;
+                $_SESSION["user_name"] = $name;
+                $_SESSION["user_email"] = $email;
+
+                header("Location: dashboard.php");
+                exit;
             }
 
         } catch (PDOException $e) {
