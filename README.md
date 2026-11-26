@@ -90,7 +90,7 @@ SkillMatchAI/
 5. Келесі мекенжайды енгізу:
 
 ```text
-http://localhost/SkillMatchAI/index.php
+http://localhost/SkillMatch-AI/index.php
 ```
 
 ## Болашақта қосылатын мүмкіндіктер

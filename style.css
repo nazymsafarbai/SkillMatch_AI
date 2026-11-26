@@ -37,6 +37,7 @@ body {
 
 .navigation {
     display: flex;
+    align-items: center;
     gap: 30px;
 }
 
@@ -399,6 +400,61 @@ body {
     font-size: 12px !important;
 }
 
+/* LANGUAGE SWITCHER */
+
+.header .navigation .language-switcher {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: 0;
+}
+
+.header .navigation .language-switcher a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 48px;
+    padding: 9px 11px;
+    border: 1px solid #e5e1ff;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #635bdb !important;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.header .navigation .language-switcher a:hover {
+    background: #f0efff !important;
+    border-color: #7165e3;
+    color: #594bc8 !important;
+}
+
+.header .navigation .language-switcher a.selected {
+    background: #7165e3 !important;
+    border-color: #7165e3 !important;
+    color: #ffffff !important;
+}
+
+/* LOGOUT BUTTON */
+
+.header .navigation a.btn.logout-link {
+    display: inline-block;
+    padding: 13px 28px;
+    background: #7165e3 !important;
+    color: #ffffff !important;
+    border: none;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.header .navigation a.btn.logout-link:hover {
+    background: #594bc8 !important;
+    color: #ffffff !important;
+}
+
 /* RESPONSIVE */
 
 @media (max-width: 768px) {
@@ -448,4 +504,59 @@ body {
     .search-form {
         flex-direction: column;
     }
+
+    .header .navigation {
+        gap: 12px;
+    }
+
+    .header .navigation .language-switcher {
+        margin-left: 0;
+    }
+}
+
+/* ТІЛ АУЫСТЫРҒЫШ */
+.header .navigation .language-switcher {
+    display: flex !important;
+    align-items: center;
+    gap: 8px;
+    margin-left: 10px;
+}
+
+.header .navigation .language-switcher a {
+    display: inline-flex !important;
+    justify-content: center;
+    align-items: center;
+    padding: 9px 12px !important;
+    min-width: 48px;
+    border: 1px solid #e5e1ff !important;
+    border-radius: 9px !important;
+    background: #ffffff !important;
+    color: #635bdb !important;
+    font-size: 13px !important;
+    font-weight: bold;
+    text-decoration: none !important;
+}
+
+.header .navigation .language-switcher a:hover {
+    background: #f0efff !important;
+}
+
+.header .navigation .language-switcher a.selected {
+    background: #7165e3 !important;
+    color: #ffffff !important;
+    border-color: #7165e3 !important;
+}
+
+/* ШЫҒУ БАТЫРМАСЫ */
+.header .navigation a.logout-link {
+    background: #7165e3 !important;
+    color: #ffffff !important;
+    padding: 13px 28px !important;
+    border-radius: 10px !important;
+    font-weight: bold;
+}
+
+.header .navigation a.logout-link:hover {
+    background: #594bc8 !important;
+    color: #ffffff !important;
 }
