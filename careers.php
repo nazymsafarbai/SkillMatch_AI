@@ -10,7 +10,6 @@ if (!isset($_SESSION['user_id'])) {
     exit;
 }
 
-// Пайдаланушының рөлін тексеру
 $isAdmin = (($_SESSION['role'] ?? 'user') === 'admin');
 
 $pageText = [
@@ -39,7 +38,8 @@ $pageText = [
         'login_notice' => 'Пікір қалдыру үшін жүйеге кіріңіз.',
         'not_found' => 'Іздеу бойынша мамандық табылмады.',
         'previous' => 'Алдыңғы',
-        'next' => 'Келесі'
+        'next' => 'Келесі',
+        'apply' => 'Өтініш жіберу'
     ],
 
     'ru' => [
@@ -67,7 +67,8 @@ $pageText = [
         'login_notice' => 'Войдите в систему, чтобы оставить комментарий.',
         'not_found' => 'По вашему запросу профессии не найдены.',
         'previous' => 'Назад',
-        'next' => 'Далее'
+        'next' => 'Далее',
+        'apply' => 'Отправить заявку'
     ],
 
     'en' => [
@@ -95,7 +96,8 @@ $pageText = [
         'login_notice' => 'Please log in to leave a comment.',
         'not_found' => 'No careers found for your search.',
         'previous' => 'Previous',
-        'next' => 'Next'
+        'next' => 'Next',
+        'apply' => 'Send application'
     ]
 ];
 
@@ -118,9 +120,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["add_career"])) {
     if ($title !== "" && $description !== "" && $skills !== "") {
 
         $sql = "INSERT INTO careers (title, description, skills)
-        VALUES (?, ?, ?)";
-        $stmt = $pdo->prepare($sql);
-        $stmt->execute([$title, $description, $skills]);
+                VALUES (?, ?, ?)";
 
         $stmt = $pdo->prepare($sql);
         $stmt->execute([$title, $description, $skills]);
@@ -134,16 +134,16 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["add_career"])) {
 }
 
 // Іздеу
-$search = trim($_GET['search'] ?? "");
+$search = trim($_GET['search'] ?? '');
 
 // Дағды бойынша сүзу
-$filter = trim($_GET['filter'] ?? "");
+$filter = trim($_GET['filter'] ?? '');
 
 // Сұрыптау
-$sort = $_GET['sort'] ?? "newest";
-$orderBy = ($sort === "oldest") ? "ASC" : "DESC";
+$sort = $_GET['sort'] ?? 'newest';
+$orderBy = ($sort === 'oldest') ? 'ASC' : 'DESC';
 
-// SQL сұранысын дайындау
+// SQL сұранысы
 $sql = "SELECT * FROM careers WHERE 1=1";
 $params = [];
 
@@ -158,7 +158,7 @@ if ($filter !== "") {
     $params[] = "%$filter%";
 }
 
-// Жалпы мамандық санын есептеу
+// Жалпы мамандық саны
 $countSql = "SELECT COUNT(*) FROM careers WHERE 1=1";
 $countParams = [];
 
@@ -203,7 +203,7 @@ $queryString = http_build_query([
 ?>
 
 <!DOCTYPE html>
-<html lang="<?php echo htmlspecialchars($lang); ?>">
+<html lang="<?= htmlspecialchars($lang) ?>">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -214,13 +214,13 @@ $queryString = http_build_query([
 
     <style>
         .careers-section {
-            padding: 55px 0;
+            padding: 35px 0;
         }
 
         .careers-form {
             max-width: 480px;
             width: 100%;
-            margin: 35px auto 50px;
+            margin: 25px auto 35px;
         }
 
         .careers-form h3 {
@@ -235,7 +235,7 @@ $queryString = http_build_query([
             background: white;
             padding: 22px;
             border-radius: 16px;
-            margin: 30px 0;
+            margin: 25px 0;
             box-shadow: 0 5px 20px #20204410;
         }
 
@@ -292,6 +292,7 @@ $queryString = http_build_query([
             align-items: center;
             gap: 10px;
             margin-top: 18px;
+            flex-wrap: wrap;
         }
 
         .career-actions form {
@@ -310,6 +311,23 @@ $queryString = http_build_query([
 
         .delete-btn:hover {
             background: #ffd6d6;
+        }
+
+        .apply-btn {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 12px 20px;
+            background: #635bdb;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .apply-btn:hover {
+            background: #5048c5;
+            transform: translateY(-2px);
         }
 
         .comments-section {
@@ -417,8 +435,7 @@ $queryString = http_build_query([
             <p><?= htmlspecialchars($ct['subtitle']) ?></p>
         </div>
 
-        <!-- Жаңа мамандық қосу тек әкімшіге көрінеді -->
-
+        <!-- Мамандық қосу тек әкімшіге көрінеді -->
         <?php if ($isAdmin): ?>
 
             <div class="form-box careers-form">
@@ -464,7 +481,6 @@ $queryString = http_build_query([
         <?php endif; ?>
 
         <!-- Іздеу, сүзу және сұрыптау -->
-
         <div class="search-box">
 
             <form method="GET">
@@ -484,17 +500,13 @@ $queryString = http_build_query([
                 >
 
                 <select name="sort">
-
-                    <option value="newest"
-                        <?= $sort === "newest" ? "selected" : "" ?>>
+                    <option value="newest" <?= $sort === "newest" ? "selected" : "" ?>>
                         <?= htmlspecialchars($ct['newest']) ?>
                     </option>
 
-                    <option value="oldest"
-                        <?= $sort === "oldest" ? "selected" : "" ?>>
+                    <option value="oldest" <?= $sort === "oldest" ? "selected" : "" ?>>
                         <?= htmlspecialchars($ct['oldest']) ?>
                     </option>
-
                 </select>
 
                 <button type="submit">
@@ -502,32 +514,33 @@ $queryString = http_build_query([
                 </button>
 
             </form>
-
         </div>
 
         <!-- Мамандықтар тізімі -->
-
         <div class="career-grid">
 
             <?php foreach ($careers as $career): ?>
 
                 <div class="career-card">
 
-                    <h3>
-                        <?= htmlspecialchars($career['title']) ?>
-                    </h3>
+                    <h3><?= htmlspecialchars($career['title']) ?></h3>
 
-                    <p>
-                        <?= htmlspecialchars($career['description']) ?>
-                    </p>
+                    <p><?= htmlspecialchars($career['description']) ?></p>
 
                     <p>
                         <strong><?= htmlspecialchars($ct['required_skills']) ?></strong><br>
                         <?= htmlspecialchars($career['skills']) ?>
                     </p>
 
-                    <!-- Өңдеу және жою тек әкімшіге көрінеді -->
+                    <!-- Өтініш жіберу батырмасы -->
+                    <a
+                        href="apply.php?career_id=<?= (int)$career['id'] ?>"
+                        class="apply-btn"
+                    >
+                        <?= htmlspecialchars($ct['apply']) ?>
+                    </a>
 
+                    <!-- Өңдеу және жою тек әкімшіге -->
                     <?php if ($isAdmin): ?>
 
                         <div class="career-actions">
@@ -561,8 +574,7 @@ $queryString = http_build_query([
 
                     <?php endif; ?>
 
-                    <!-- Пікірлерді көрсету -->
-
+                    <!-- Пікірлерді алу -->
                     <?php
                     $commentStmt = $pdo->prepare("
                         SELECT career_comments.*, users.name
@@ -578,9 +590,7 @@ $queryString = http_build_query([
 
                     <div class="comments-section">
 
-                        <h4>
-                            <?= htmlspecialchars($ct['comments']) ?>
-                        </h4>
+                        <h4><?= htmlspecialchars($ct['comments']) ?></h4>
 
                         <?php if (!empty($comments)): ?>
 
@@ -606,44 +616,31 @@ $queryString = http_build_query([
 
                         <?php else: ?>
 
-                            <p>
-                                <?= htmlspecialchars($ct['no_comments']) ?>
-                            </p>
+                            <p><?= htmlspecialchars($ct['no_comments']) ?></p>
 
                         <?php endif; ?>
 
                         <!-- Пікір қалдыру формасы -->
+                        <form action="add_comment.php" method="POST">
 
-                        <?php if (isset($_SESSION['user_id'])): ?>
+                            <input
+                                type="hidden"
+                                name="career_id"
+                                value="<?= (int)$career['id'] ?>"
+                            >
 
-                            <form action="add_comment.php" method="POST">
+                            <textarea
+                                name="comment"
+                                placeholder="<?= htmlspecialchars($ct['write_comment']) ?>"
+                                maxlength="2000"
+                                required
+                            ></textarea>
 
-                                <input
-                                    type="hidden"
-                                    name="career_id"
-                                    value="<?= (int)$career['id'] ?>"
-                                >
+                            <button type="submit" class="btn">
+                                <?= htmlspecialchars($ct['leave_comment']) ?>
+                            </button>
 
-                                <textarea
-                                    name="comment"
-                                    placeholder="<?= htmlspecialchars($ct['write_comment']) ?>"
-                                    maxlength="2000"
-                                    required
-                                ></textarea>
-
-                                <button type="submit" class="btn">
-                                    <?= htmlspecialchars($ct['leave_comment']) ?>
-                                </button>
-
-                            </form>
-
-                        <?php else: ?>
-
-                            <p class="login-notice">
-                                <?= htmlspecialchars($ct['login_notice']) ?>
-                            </p>
-
-                        <?php endif; ?>
+                        </form>
 
                     </div>
 
@@ -662,41 +659,32 @@ $queryString = http_build_query([
         <?php endif; ?>
 
         <!-- Пагинация -->
-
         <?php if ($totalPages > 1): ?>
 
             <div class="pagination">
 
                 <?php if ($page > 1): ?>
-
                     <a href="?<?= htmlspecialchars($queryString) ?>&page=<?= $page - 1 ?>">
                         <?= htmlspecialchars($ct['previous']) ?>
                     </a>
-
                 <?php endif; ?>
 
                 <?php for ($i = 1; $i <= $totalPages; $i++): ?>
 
                     <?php if ($i === $page): ?>
-
                         <span class="active"><?= $i ?></span>
-
                     <?php else: ?>
-
                         <a href="?<?= htmlspecialchars($queryString) ?>&page=<?= $i ?>">
                             <?= $i ?>
                         </a>
-
                     <?php endif; ?>
 
                 <?php endfor; ?>
 
                 <?php if ($page < $totalPages): ?>
-
                     <a href="?<?= htmlspecialchars($queryString) ?>&page=<?= $page + 1 ?>">
                         <?= htmlspecialchars($ct['next']) ?>
                     </a>
-
                 <?php endif; ?>
 
             </div>

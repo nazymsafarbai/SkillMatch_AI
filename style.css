@@ -1,4 +1,6 @@
 
+/* ===== НЕГІЗГІ БАПТАУЛАР ===== */
+
 * {
     margin: 0;
     padding: 0;
@@ -12,12 +14,18 @@ body {
     line-height: 1.6;
 }
 
-/* HEADER */
+.container {
+    width: 84%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ===== HEADER ===== */
 
 .header {
     width: 100%;
-    padding: 20px 8%;
-    background: white;
+    padding: 18px 8%;
+    background: #fff;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -38,14 +46,14 @@ body {
 .navigation {
     display: flex;
     align-items: center;
-    gap: 30px;
+    gap: 24px;
 }
 
 .navigation a {
     text-decoration: none;
     color: #555;
     font-size: 15px;
-    transition: 0.3s;
+    transition: 0.2s;
 }
 
 .navigation a:hover,
@@ -53,20 +61,67 @@ body {
     color: #7165e3;
 }
 
-/* MAIN CONTAINER */
+/* ===== ТІЛ АУЫСТЫРҒЫШ ===== */
 
-.container {
-    width: 84%;
-    max-width: 1200px;
-    margin: auto;
+.header .navigation .language-switcher {
+    display: flex;
+    align-items: center;
+    gap: 7px;
 }
 
-/* HERO */
+.header .navigation .language-switcher a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 45px;
+    padding: 8px 11px;
+    border: 1px solid #e5e1ff;
+    border-radius: 9px;
+    background: #fff;
+    color: #635bdb !important;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.header .navigation .language-switcher a.selected {
+    background: #7165e3 !important;
+    color: #fff !important;
+    border-color: #7165e3 !important;
+}
+
+/* ===== БАТЫРМАЛАР ===== */
+
+.btn {
+    display: inline-block;
+    padding: 13px 25px;
+    background: #7165e3;
+    color: #fff !important;
+    text-decoration: none;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn:hover {
+    background: #594bc8;
+    transform: translateY(-2px);
+}
+
+.header .navigation a.logout-link {
+    padding: 11px 22px;
+    background: #7165e3 !important;
+    color: #fff !important;
+    border-radius: 10px;
+}
+
+/* ===== HERO ===== */
 
 .hero {
-    min-height: 440px;
-    margin-top: 45px;
-    padding: 60px;
+    min-height: 420px;
+    margin-top: 35px;
+    padding: 55px;
     border-radius: 25px;
     background: linear-gradient(120deg, #e9e7ff, #f5eaff);
     display: flex;
@@ -82,15 +137,15 @@ body {
 .hero-label,
 .small-label {
     color: #7165e3;
-    font-weight: bold;
     font-size: 13px;
+    font-weight: bold;
     letter-spacing: 1px;
 }
 
 .hero h1 {
     font-size: 45px;
     line-height: 1.2;
-    margin: 20px 0;
+    margin: 18px 0;
 }
 
 .hero h1 span {
@@ -100,12 +155,12 @@ body {
 .hero p {
     color: #666;
     font-size: 17px;
-    margin-bottom: 30px;
+    margin-bottom: 25px;
 }
 
 .hero-decoration {
-    width: 280px;
-    height: 280px;
+    width: 270px;
+    height: 270px;
     background: linear-gradient(135deg, #7165e3, #a58af5);
     border-radius: 35px;
     display: flex;
@@ -115,9 +170,9 @@ body {
 }
 
 .decoration-card {
-    width: 220px;
-    padding: 30px 20px;
-    background: white;
+    width: 215px;
+    padding: 25px 20px;
+    background: #fff;
     border-radius: 20px;
     text-align: center;
     transform: rotate(-3deg);
@@ -138,35 +193,16 @@ body {
     font-size: 13px;
 }
 
-/* BUTTON */
-
-.btn {
-    display: inline-block;
-    background: #7165e3;
-    color: white;
-    text-decoration: none;
-    padding: 13px 28px;
-    border-radius: 10px;
-    font-weight: bold;
-    transition: 0.3s;
-    border: none;
-    cursor: pointer;
-}
-
-.btn:hover {
-    background: #594bc8;
-    transform: translateY(-3px);
-}
-
-/* SECTIONS */
+/* ===== БӨЛІМДЕР ===== */
 
 .section {
-    padding: 75px 0;
+    padding: 32px 0;
+    margin: 0;
 }
 
 .section-heading {
     text-align: center;
-    margin-bottom: 35px;
+    margin-bottom: 22px;
 }
 
 .section-heading span {
@@ -177,28 +213,28 @@ body {
 }
 
 .section-heading h2 {
-    font-size: 30px;
-    margin-top: 10px;
+    font-size: 29px;
+    margin-top: 7px;
 }
 
-/* CARDS */
+/* ===== КАРТОЧКАЛАР ===== */
 
 .cards {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
+    gap: 22px;
 }
 
 .card {
-    background: white;
-    padding: 30px;
+    background: #fff;
+    padding: 28px;
     border-radius: 18px;
     box-shadow: 0 5px 25px rgba(0,0,0,0.04);
-    transition: 0.3s;
+    transition: 0.2s;
 }
 
 .card:hover {
-    transform: translateY(-7px);
+    transform: translateY(-5px);
     box-shadow: 0 12px 30px rgba(0,0,0,0.08);
 }
 
@@ -212,11 +248,11 @@ body {
     align-items: center;
     border-radius: 12px;
     font-weight: bold;
-    margin-bottom: 20px;
+    margin-bottom: 17px;
 }
 
 .card h3 {
-    margin-bottom: 10px;
+    margin-bottom: 9px;
 }
 
 .card p {
@@ -224,21 +260,21 @@ body {
     font-size: 14px;
 }
 
-/* FORMS */
+/* ===== ТІРКЕЛУ ЖӘНЕ КІРУ ===== */
 
 .form-page {
     min-height: 75vh;
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 50px 20px;
+    padding: 45px 20px;
 }
 
 .form-box {
     width: 100%;
     max-width: 450px;
-    background: white;
-    padding: 40px;
+    background: #fff;
+    padding: 38px;
     border-radius: 20px;
     box-shadow: 0 10px 35px rgba(0,0,0,0.06);
 }
@@ -261,7 +297,7 @@ body {
 .form-box form {
     display: flex;
     flex-direction: column;
-    gap: 15px;
+    gap: 14px;
 }
 
 .form-box label {
@@ -278,18 +314,20 @@ body {
     font-size: 15px;
 }
 
-.form-box input:focus {
+.form-box input:focus,
+.search-form input:focus,
+.search-form textarea:focus {
     border-color: #7165e3;
     box-shadow: 0 0 0 3px rgba(113,101,227,0.12);
 }
 
 .form-box button {
-    margin-top: 10px;
+    margin-top: 8px;
 }
 
 .form-bottom {
     text-align: center;
-    margin-top: 20px;
+    margin-top: 18px;
     font-size: 14px;
     color: #777;
 }
@@ -300,7 +338,7 @@ body {
     font-weight: bold;
 }
 
-/* MESSAGES */
+/* ===== ХАБАРЛАМАЛАР ===== */
 
 .message {
     padding: 12px;
@@ -320,68 +358,227 @@ body {
     color: #218c50;
 }
 
-/* DASHBOARD */
+.error-message {
+    background: #ffe9e9;
+    color: #c0392b;
+    padding: 13px 17px;
+    border-radius: 10px;
+    margin: 15px 0;
+}
+
+/* ===== ЖЕКЕ КАБИНЕТ ===== */
 
 .dashboard-welcome {
-    margin: 45px 0 30px;
-    padding: 35px;
+    margin: 30px 0 15px;
+    padding: 30px 35px;
     background: linear-gradient(120deg, #e9e7ff, #f5eaff);
     border-radius: 20px;
 }
 
 .dashboard-welcome h1 {
     font-size: 30px;
-    margin: 10px 0;
+    margin: 9px 0;
 }
 
 .dashboard-welcome p {
     color: #666;
+    margin-top: 5px;
 }
+
+/* ===== ДАҒДЫЛАР ===== */
 
 .skill-list {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
-    margin: 20px 0 40px;
+    gap: 10px;
+    margin: 15px 0 0;
 }
 
 .skill {
+    display: inline-block;
     background: #eeecff;
     color: #7165e3;
-    padding: 10px 18px;
+    padding: 10px 17px;
     border-radius: 25px;
     font-size: 14px;
+    transition: 0.2s;
 }
+
+.skill-list .skill:hover {
+    background: #7165e3;
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+/* ===== МАМАНДЫҚ ІЗДЕУ ===== */
 
 .search-form {
     display: flex;
     gap: 10px;
-    margin: 20px 0;
+    margin: 18px 0;
 }
 
 .search-form input {
     flex: 1;
-    padding: 13px;
+    min-width: 0;
+    padding: 13px 15px;
     border: 1px solid #ddd;
-    border-radius: 9px;
+    border-radius: 10px;
     outline: none;
+    font-size: 15px;
 }
 
 .career-card {
-    background: white;
-    padding: 20px;
-    margin-bottom: 12px;
-    border-radius: 12px;
-    box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+    background: #fff;
+    padding: 19px 22px;
+    margin-bottom: 11px;
+    border-radius: 14px;
+    border: 1px solid #eeecf8;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.035);
 }
 
-/* FOOTER */
+.career-card h3 {
+    margin-bottom: 5px;
+}
+
+/* ===== ӨТІНІШ ЖІБЕРУ ФОРМАСЫ ===== */
+
+.section form.search-form:has(textarea) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 18px;
+    align-items: center;
+    background: #fff;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+}
+
+.section form.search-form:has(textarea) label {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.section form.search-form:has(textarea) input,
+.section form.search-form:has(textarea) textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    outline: none;
+}
+
+.section form.search-form:has(textarea) textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.section form.search-form:has(textarea) button {
+    justify-self: start;
+}
+
+/* ===== ӨТІНІШТЕР ===== */
+
+.my-application-card {
+    background: #fff;
+    border: 1px solid #e7e6f5;
+    border-radius: 15px;
+    padding: 20px 23px;
+    margin-bottom: 12px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.035);
+}
+
+.my-application-card h3 {
+    color: #252746;
+    margin-bottom: 10px;
+}
+
+.my-application-card p {
+    margin: 8px 0;
+}
+
+/* ===== ӘКІМШІ ПАНЕЛІ ===== */
+
+.admin-panel {
+    background: linear-gradient(135deg, #fff, #f0edff);
+    border: 1px solid #e7e1ff;
+    border-radius: 22px;
+    padding: 28px !important;
+    margin: 25px 0 !important;
+    box-shadow: 0 8px 25px rgba(90,75,180,0.07);
+}
+
+.admin-panel .section-heading {
+    margin-bottom: 12px;
+}
+
+.admin-panel > p {
+    color: #686783;
+    margin-bottom: 18px;
+}
+
+.admin-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.admin-stat-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    min-height: 140px;
+    background: #fff;
+    border: 1px solid #e9e5ff;
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow: 0 4px 15px rgba(70,60,150,0.05);
+    transition: 0.2s;
+}
+
+.admin-stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 9px 22px rgba(90,75,180,0.1);
+}
+
+.admin-stat-icon {
+    font-size: 25px;
+}
+
+.admin-stat-card h3 {
+    color: #7165e3;
+    font-size: 30px;
+    margin: 7px 0 3px;
+}
+
+.admin-stat-card p {
+    color: #66647e;
+    font-size: 13px;
+    margin: 0;
+}
+
+.admin-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.admin-actions a {
+    text-decoration: none;
+}
+
+/* ===== FOOTER ===== */
 
 .footer {
-    margin-top: 50px;
-    padding: 35px 8%;
+    margin-top: 30px;
+    padding: 32px 8%;
     background: #252746;
-    color: white;
+    color: #fff;
     text-align: center;
 }
 
@@ -396,78 +593,33 @@ body {
 }
 
 .copyright {
-    margin-top: 15px;
+    margin-top: 12px;
     font-size: 12px !important;
 }
 
-/* LANGUAGE SWITCHER */
+/* ===== ТЕЛЕФОНҒА БЕЙІМДЕУ ===== */
 
-.header .navigation .language-switcher {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    margin-left: 0;
+@media (max-width: 900px) {
+    .admin-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .container {
+        width: 90%;
+    }
 }
-
-.header .navigation .language-switcher a {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 48px;
-    padding: 9px 11px;
-    border: 1px solid #e5e1ff;
-    border-radius: 9px;
-    background: #ffffff;
-    color: #635bdb !important;
-    text-decoration: none;
-    font-size: 13px;
-    font-weight: bold;
-    transition: 0.3s;
-}
-
-.header .navigation .language-switcher a:hover {
-    background: #f0efff !important;
-    border-color: #7165e3;
-    color: #594bc8 !important;
-}
-
-.header .navigation .language-switcher a.selected {
-    background: #7165e3 !important;
-    border-color: #7165e3 !important;
-    color: #ffffff !important;
-}
-
-/* LOGOUT BUTTON */
-
-.header .navigation a.btn.logout-link {
-    display: inline-block;
-    padding: 13px 28px;
-    background: #7165e3 !important;
-    color: #ffffff !important;
-    border: none;
-    border-radius: 10px;
-    text-decoration: none;
-    font-weight: bold;
-}
-
-.header .navigation a.btn.logout-link:hover {
-    background: #594bc8 !important;
-    color: #ffffff !important;
-}
-
-/* RESPONSIVE */
 
 @media (max-width: 768px) {
     .header {
         flex-direction: column;
-        gap: 18px;
-        padding: 20px;
+        gap: 15px;
+        padding: 18px;
     }
 
     .navigation {
         flex-wrap: wrap;
         justify-content: center;
-        gap: 15px;
+        gap: 12px;
     }
 
     .container {
@@ -476,7 +628,7 @@ body {
 
     .hero {
         flex-direction: column;
-        padding: 35px 22px;
+        padding: 32px 20px;
         text-align: center;
     }
 
@@ -485,78 +637,69 @@ body {
     }
 
     .hero-decoration {
-        width: 230px;
-        height: 230px;
+        width: 220px;
+        height: 220px;
     }
 
     .cards {
         grid-template-columns: 1fr;
     }
 
+    .section {
+        padding: 22px 0;
+    }
+
+    .section-heading {
+        margin-bottom: 17px;
+    }
+
     .section-heading h2 {
         font-size: 24px;
     }
 
-    .form-box {
-        padding: 25px;
+    .dashboard-welcome {
+        padding: 25px 20px;
+    }
+
+    .dashboard-welcome h1 {
+        font-size: 25px;
     }
 
     .search-form {
         flex-direction: column;
     }
 
-    .header .navigation {
-        gap: 12px;
+    .form-box {
+        padding: 25px;
     }
 
-    .header .navigation .language-switcher {
-        margin-left: 0;
+    .admin-panel {
+        padding: 20px !important;
+    }
+
+    .admin-stats {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .section form.search-form:has(textarea) {
+        grid-template-columns: 1fr;
     }
 }
 
-/* ТІЛ АУЫСТЫРҒЫШ */
-.header .navigation .language-switcher {
-    display: flex !important;
-    align-items: center;
-    gap: 8px;
-    margin-left: 10px;
-}
+@media (max-width: 480px) {
+    .admin-stats {
+        grid-template-columns: 1fr;
+    }
 
-.header .navigation .language-switcher a {
-    display: inline-flex !important;
-    justify-content: center;
-    align-items: center;
-    padding: 9px 12px !important;
-    min-width: 48px;
-    border: 1px solid #e5e1ff !important;
-    border-radius: 9px !important;
-    background: #ffffff !important;
-    color: #635bdb !important;
-    font-size: 13px !important;
-    font-weight: bold;
-    text-decoration: none !important;
-}
+    .admin-actions {
+        flex-direction: column;
+    }
 
-.header .navigation .language-switcher a:hover {
-    background: #f0efff !important;
-}
+    .admin-actions .btn {
+        text-align: center;
+    }
 
-.header .navigation .language-switcher a.selected {
-    background: #7165e3 !important;
-    color: #ffffff !important;
-    border-color: #7165e3 !important;
-}
-
-/* ШЫҒУ БАТЫРМАСЫ */
-.header .navigation a.logout-link {
-    background: #7165e3 !important;
-    color: #ffffff !important;
-    padding: 13px 28px !important;
-    border-radius: 10px !important;
-    font-weight: bold;
-}
-
-.header .navigation a.logout-link:hover {
-    background: #594bc8 !important;
-    color: #ffffff !important;
+    .section-heading h2 {
+        font-size: 22px;
+    }
 }
